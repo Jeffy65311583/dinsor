@@ -1,0 +1,15 @@
+
+// EXTERNAL DEBUG LOGS
+Route::get('/debug/logs-public', function () {
+    return \App\Models\ActivityLog::latest()->take(20)->get()->map(function($log) {
+        return [
+            'id' => $log->id,
+            'loggable_type' => $log->loggable_type,
+            'loggable_id' => $log->loggable_id,
+            'action' => $log->action,
+            'user_id' => $log->user_id,
+            'user' => $log->user,
+            'created_at' => $log->created_at,
+        ];
+    });
+});
